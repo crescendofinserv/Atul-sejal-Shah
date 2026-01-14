@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Insurance Policy Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a5490 0%, #0d2d4d 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #0d2d4d 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .logo {
+            max-width: 180px;
+            height: auto;
+        }
+        
+        .header-content {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        thead {
+            background: #f8f9fa;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        th {
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+            color: #495057;
+        }
+        
+        th:first-child {
+            background: #e9ecef;
+        }
+        
+        th:not(:first-child) {
+            text-align: center;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        td {
+            padding: 14px 12px;
+            vertical-align: top;
+        }
+        
+        td:first-child {
+            font-weight: 600;
+            background: #f8f9fa;
+            color: #495057;
+        }
+        
+        td:not(:first-child) {
+            text-align: center;
+        }
+        
+        .highlight-term {
+            background-color: #fff3cd !important;
+            color: #856404 !important;
+            font-weight: 700 !important;
+            position: relative;
+        }
+        
+        .highlight-term::before {
+            content: "✓";
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 14px;
+            background: #856404;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-term::after {
+            content: "Highest Term";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            background: #856404;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        
+        .highlight-term:hover::after {
+            opacity: 1;
+        }
+        
+        .highlight-corpus {
+            background-color: #d4edda !important;
+            color: #155724 !important;
+            font-weight: 700 !important;
+            position: relative;
+        }
+        
+        .highlight-corpus::before {
+            content: "✓";
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 14px;
+            background: #155724;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .highlight-corpus::after {
+            content: "Highest Corpus";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            background: #155724;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        
+        .highlight-corpus:hover::after {
+            opacity: 1;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #1a5490 0%, #0d2d4d 100%);
+            color: white;
+            padding: 12px 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 30px 20px 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .tax-free-banner {
+            color: #155724;
+            font-weight: 600;
+            text-align: center;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 8px;
+            margin: 20px;
+            font-size: 1.1em;
+            border-left: 5px solid #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tax-free-banner::before {
+            content: "✓";
+            background: #28a745;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .tax-saving-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tax-saving-badge {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+        }
+        
+        .tax-saving-badge::before {
+            content: "💰";
+            font-size: 1.1em;
+        }
+        
+        .tax-saving-content {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            color: #856404;
+            font-weight: 600;
+            font-size: 1em;
+            border-left: 5px solid #dc3545;
+            max-width: 800px;
+        }
+        
+        .total-tax-saving {
+            color: #856404;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 12px;
+            margin: 30px 20px;
+            font-size: 1.3em;
+            border: 3px solid #856404;
+            box-shadow: 0 4px 12px rgba(133, 100, 4, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .total-tax-saving::before {
+            content: "✨";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 1.5em;
+        }
+        
+        .total-tax-saving::after {
+            content: "✨";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 1.5em;
+        }
+        
+        .footer {
+            padding: 40px 30px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .contact-header {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1a5490;
+            margin-bottom: 8px;
+        }
+        
+        .contact-header a {
+            color: #1a5490;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .contact-header a:hover {
+            text-decoration: underline;
+        }
+        
+        .services-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .service-column h3 {
+            color: #1a5490;
+            font-size: 1em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .service-list {
+            color: #495057;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .service-emails {
+            font-size: 0.85em;
+            line-height: 1.8;
+        }
+        
+        .service-emails a {
+            color: #1a5490;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .service-emails a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .disclaimer-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #1a5490 0%, #0d2d4d 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.85em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(26, 84, 144, 0.3);
+        }
+        
+        .disclaimer-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 84, 144, 0.4);
+        }
+        
+        .invest-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+        
+        .invest-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            background: #218838;
+        }
+        
+        .assumption-banner {
+            text-align: center;
+            color: #1a5490;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            padding: 8px;
+            background: #e9ecef;
+            border-radius: 6px;
+            margin: 20px 20px 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-content {
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .services-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+            
+            .section-title {
+                font-size: 1em;
+                padding: 10px 15px;
+                margin: 20px 15px 10px;
+            }
+            
+            .tax-free-banner, .tax-saving-content, .total-tax-saving {
+                font-size: 0.9em;
+                padding: 10px;
+                margin: 10px 15px;
+            }
+            
+            .tax-saving-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .tax-saving-badge {
+                order: -1;
+            }
+            
+            .highlight-term::before, .highlight-corpus::before {
+                width: 16px;
+                height: 16px;
+                font-size: 12px;
+                top: -3px;
+                right: -3px;
+            }
+            
+            .total-tax-saving::before, .total-tax-saving::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://github.com/crescendofinserv/Crescendo-Finserv-Disclaimer-Page1/blob/73afec37c42ea47fd2b066ea1498c9270e4a5cf5/crescendo-logo.png?raw=true" alt="Crescendo Finserv Logo" class="logo">
+            <div class="header-content">
+                <h1>Life Insurance Policy Comparison</h1>
+                <p>Compare features, benefits, and returns across top insurance providers</p>
+            </div>
+        </div>
+        
+        <div class="table-wrapper">
+            <!-- Atul Shah Section -->
+            <div class="section-title">Atul Shah - Life Insurance Comparison</div>
+            
+            <div class="assumption-banner">12% Assumption</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Investment</th>
+                        <th>Insurer</th>
+                        <th>Term</th>
+                        <th>Life Insurance Cover</th>
+                        <th>Pay for (Years)</th>
+                        <th>Policy Term (Years)</th>
+                        <th>Total Investment</th>
+                        <th>Corpus in 25th year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4">2,50,000 per annum</td>
+                        <td>ICICI</td>
+                        <td class="highlight-term">42 Years Term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>42</td>
+                        <td>25,00,000</td>
+                        <td class="highlight-corpus">2,14,19,197</td>
+                    </tr>
+                    <tr>
+                        <td>TATA</td>
+                        <td>25 Years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>25</td>
+                        <td>25,00,000</td>
+                        <td>2,00,76,841</td>
+                    </tr>
+                    <tr>
+                        <td>HDFC</td>
+                        <td>25 Years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>25</td>
+                        <td>25,00,000</td>
+                        <td>2,05,78,876</td>
+                    </tr>
+                    <tr>
+                        <td>BAJAJ</td>
+                        <td>25 Years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>25</td>
+                        <td>25,00,000</td>
+                        <td>2,10,61,664</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="tax-free-banner">Above mentioned corpus is Tax Free</div>
+            
+            <div class="tax-saving-container">
+                <div class="tax-saving-badge">Tax Savings</div>
+                <div class="tax-saving-content">
+                    Estimated tax saved in 25th year - ₹23,64,899 @ 12.5% LTCG (12% return assumption)
+                </div>
+            </div>
+            
+            <!-- Sejal Shah Section -->
+            <div class="section-title">Sejal Shah - Life Insurance Comparison</div>
+            
+            <div class="assumption-banner">12% Assumption</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Investment</th>
+                        <th>Insurer</th>
+                        <th>Term</th>
+                        <th>Life Insurance Cover</th>
+                        <th>Pay for (Years)</th>
+                        <th>Policy Term (Years)</th>
+                        <th>Total Investment</th>
+                        <th>Corpus in the mentioned year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4">2,50,000 per annum</td>
+                        <td>ICICI</td>
+                        <td class="highlight-term">42 years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>42</td>
+                        <td>25,00,000</td>
+                        <td class="highlight-corpus">2,04,71,380 (25th year)</td>
+                    </tr>
+                    <tr>
+                        <td>TATA</td>
+                        <td>23 years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>23</td>
+                        <td>25,00,000</td>
+                        <td>1,58,16,595 (23rd year)</td>
+                    </tr>
+                    <tr>
+                        <td>HDFC</td>
+                        <td>28 years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>28</td>
+                        <td>25,00,000</td>
+                        <td>1,98,76,359 (25th year)</td>
+                    </tr>
+                    <tr>
+                        <td>BAJAJ</td>
+                        <td>15 years term</td>
+                        <td>25,00,000</td>
+                        <td>10</td>
+                        <td>15</td>
+                        <td>25,00,000</td>
+                        <td>72,80,670 (15th year)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="tax-free-banner">Above mentioned corpus is Tax Free</div>
+            
+            <div class="tax-saving-container">
+                <div class="tax-saving-badge">Tax Savings</div>
+                <div class="tax-saving-content">
+                    Estimated tax saved in 25th year - ₹22,46,422 @ 12.5% LTCG (12% return assumption)
+                </div>
+            </div>
+            
+            <!-- Total Tax Savings -->
+            <div class="total-tax-saving">
+                Total estimated tax saved in both policies considering 12% CAGR return: <span style="color: #dc3545; font-size: 1.2em;">~₹46,00,000</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <div class="contact-header">
+                        <a href="tel:+918097032001">+91 80970 32001</a> | 
+                        <a href="https://www.crescendofinserv.in" target="_blank">www.crescendofinserv.in</a>
+                    </div>
+                </div>
+                
+                <div class="services-section">
+                    <div class="service-column">
+                        <h3>Wealth Management</h3>
+                        <div class="service-list">
+                            Mutual Funds | PMS | AIF | NCD / Bonds | Secondary Debt | FD | Structured Products
+                        </div>
+                        <div class="service-emails">
+                            <a href="mailto:support@crescendofinserv.in">support@crescendofinserv.in</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-column">
+                        <h3>Insurance</h3>
+                        <div class="service-list">
+                            Life | Health | Motor | Travel
+                        </div>
+                        <div class="service-emails">
+                            <a href="mailto:insurance@crescendofinserv.in">insurance@crescendofinserv.in</a>
+                            <a href="mailto:claims@crescendofinserv.in">claims@crescendofinserv.in</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-actions">
+                    <a href="https://crescendofinserv.github.io/Crescendo-Finserv-Disclaimer-Page1/" target="_blank" class="disclaimer-btn">Crescendo Finserv - Disclaimer</a>
+                    <a href="https://crescendofinserv.investwell.app/app/#/login" target="_blank" class="invest-btn">
+                        INVEST ONLINE →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Function to format numbers with commas
+        function formatNumberWithCommas(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        // Format all numbers in the table cells
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableCells = document.querySelectorAll('td');
+            tableCells.forEach(cell => {
+                const text = cell.textContent.trim();
+                // Check if the text looks like a number (may have commas already)
+                if (/^\d+[,]?\d*$/.test(text.replace(/,/g, ''))) {
+                    const num = parseInt(text.replace(/,/g, ''));
+                    if (!isNaN(num)) {
+                        cell.textContent = formatNumberWithCommas(num);
+                    }
+                }
+            });
+            
+            // Also format numbers in tax saving content
+            const taxElements = document.querySelectorAll('.tax-saving-content');
+            taxElements.forEach(el => {
+                const text = el.textContent;
+                const formattedText = text.replace(/(\d{1,3})(?=(\d{3})+(?!\d))/g, "$1,");
+                el.textContent = formattedText;
+            });
+        });
+    </script>
+</body>
+</html>
